@@ -60,11 +60,11 @@ jobs:
             cargo-args: --no-default-features
             notices: cli
           - name: macos-apple-silicon
-            os: macos-14
+            os: macos-latest
             target: aarch64-apple-darwin
             notices: full
           - name: macos-intel
-            os: macos-14
+            os: macos-latest
             target: x86_64-apple-darwin
             notices: full
           - name: windows-x64
