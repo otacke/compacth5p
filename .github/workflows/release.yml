@@ -17,8 +17,8 @@ jobs:
     name: Third-party licence notices
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions-rust-lang/setup-rust-toolchain@v1
+      - uses: actions/checkout@v7
+      - uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           rustflags: ""
       - uses: taiki-e/install-action@v2
@@ -29,7 +29,7 @@ jobs:
           mkdir -p notices/full notices/cli
           cargo about generate --locked --all-features about.hbs -o notices/full/THIRD_PARTY_LICENSES.html
           cargo about generate --locked --no-default-features about.hbs -o notices/cli/THIRD_PARTY_LICENSES.html
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: notices
           path: notices
@@ -78,14 +78,14 @@ jobs:
             cargo-args: --bin compacth5pw
             notices: full
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions-rust-lang/setup-rust-toolchain@v1
+      - uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           target: ${{ matrix.target }}
           rustflags: ""
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         if: matrix.zigbuild
         with:
           python-version: "3.12"
@@ -102,7 +102,7 @@ jobs:
         if: ${{ !matrix.zigbuild }}
         run: cargo build --locked --release --target ${{ matrix.target }} --bin compacth5p ${{ matrix.cargo-args }}
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: notices
           path: notices
@@ -133,7 +133,7 @@ jobs:
           fi
           ls -l dist
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: archive-${{ matrix.name }}
           path: dist/*
@@ -146,7 +146,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: archive-*
           path: dist
