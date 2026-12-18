@@ -1,0 +1,27 @@
+# cargo-deny configuration — licence check only (`cargo deny check licenses`).
+# Every dependency, direct or transitive, must use a licence from this list so that
+# compacth5p can be distributed under MIT. Anything else (e.g. GPL) fails CI.
+
+[graph]
+# Check the dependencies of all features (GUI, server), not just the default build.
+all-features = true
+
+[licenses]
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    "Unlicense",
+    "CC0-1.0",
+    "0BSD",
+    "MPL-2.0",
+    "OFL-1.1",
+    "Ubuntu-font-1.0",
+]
+confidence-threshold = 0.8
+# The list anticipates GUI/server dependencies; licences not used (yet) are fine.
+unused-allowed-license = "allow"

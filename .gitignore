@@ -1,0 +1,34 @@
+# Build output (Cargo.lock is committed on purpose)
+/target
+**/*.rs.bk
+*.pdb
+
+# Release packaging (see .github/workflows/release.yml)
+/dist
+/stage
+/notices
+THIRD_PARTY_LICENSES.html
+
+# H5P files produced or dropped in while trying the tool.
+# Test fixtures belong in fixtures/ and are not affected by the first rule.
+/*.h5p
+*-compacted.h5p
+
+# Secrets and local settings
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini

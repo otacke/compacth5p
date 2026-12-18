@@ -1,0 +1,74 @@
+[package]
+name = "compacth5p"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+# MSRV-aware dependency resolution: pick dependency versions that support `rust-version`.
+resolver = "3"
+description = "Compact H5P files by removing duplicate content files and libraries"
+license = "MIT"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+# Deflate via flate2's pure-Rust backend. zip's `deflate` feature is deliberately not used:
+# it also pulls in zopfli, whose latest release needs a newer Rust than we pin.
+zip = { version = "2", default-features = false, features = ["deflate-flate2", "flate2"] }
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+tempfile = "3"
+# preserve_order: keep key order; arbitrary_precision: keep number formatting when
+# content.json has to be re-serialized.
+serde_json = { version = "1", features = ["preserve_order", "arbitrary_precision"] }
+sha2 = "0.10"
+# Web service (`compacth5p serve`)
+axum = { version = "0.8", features = ["multipart"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "fs", "signal"] }
+tokio-util = { version = "0.7", features = ["io"] }
+tower-http = { version = "0.6", features = ["cors"] }
+# GUI (feature `gui`): egui rendered with OpenGL (glow) in a winit window, wired up in
+# src/gui/window.rs. eframe is deliberately not used: it always enables clipboard support,
+# which pulls in BSL-1.0 licensed crates on Windows (not on the licence allow-list).
+egui = { version = "0.32", optional = true }
+egui-winit = { version = "0.32", optional = true, default-features = false, features = ["x11", "wayland"] }
+egui_glow = { version = "0.32", optional = true, default-features = false, features = ["winit"] }
+glow = { version = "0.16", optional = true }
+glutin = { version = "0.32", optional = true }
+glutin-winit = { version = "0.5", optional = true }
+winit = { version = "0.30", optional = true }
+# Native file dialogs. xdg-portal: no GTK needed at build time on Linux.
+rfd = { version = "0", optional = true, default-features = false, features = ["xdg-portal", "tokio"] }
+
+[target.'cfg(windows)'.dependencies]
+# Console detection (double-clicked compacth5p.exe).
+windows-sys = { version = "0.61", features = ["Win32_System_Console"] }
+
+[features]
+default = ["gui"]
+gui = [
+    "dep:egui",
+    "dep:egui-winit",
+    "dep:egui_glow",
+    "dep:glow",
+    "dep:glutin",
+    "dep:glutin-winit",
+    "dep:winit",
+    "dep:rfd",
+]
+
+[[bin]]
+name = "compacth5p"
+path = "src/main.rs"
+
+# Windows: GUI-subsystem executable (no console window) for double-click and file associations.
+# Built on all platforms, shipped only in the Windows release archives.
+[[bin]]
+name = "compacth5pw"
+path = "src/bin/compacth5pw.rs"
+required-features = ["gui"]
+
+[dev-dependencies]
+tempfile = "3"
+tower = { version = "0.5", features = ["util"] }
+
+[profile.release]
+lto = true
+strip = true
