@@ -58,7 +58,7 @@ Please note that the program is not signed with a paid certificate, so Windows a
 ./compacth5p --gui
 ```
 
-5. If macOS says the program *"cannot be opened because the developer cannot be verified"*: click *Done*, open *System Settings → Privacy & Security*, scroll down and click **Open Anyway** next to "compacth5p". Then repeat step 4 and click *Open*.
+5. If macOS says *"Apple could not verify "compacth5p" is free of malware…"* (on older versions: *"cannot be opened because the developer cannot be verified"*): click *Done* (on older versions: *Cancel*), not *Move to Trash*. Then open *System Settings → Privacy & Security*, scroll down and click **Open Anyway** next to "compacth5p". Then repeat step 4 and click *Open*.
 
 On a Mac, the window always has to be started this way (steps 2 to 4). Double-clicking is not possible.
 
