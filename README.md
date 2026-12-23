@@ -14,14 +14,14 @@ You have three different ways of using _compacth5p_
 ## Download
 Go to the [download page](https://github.com/otacke/compacth5p/releases/latest) and download the file for your computer:
 
-| Your computer                                   | File to download                          |
-|--------------------------------------------------|---------------------------------------------|
-| Windows (most PCs)                                | `compacth5p-windows-x64.zip`                |
-| Windows on ARM (Surface Pro X, Snapdragon PCs)      | `compacth5p-windows-arm64.zip`               |
-| Mac with Apple chip (M1, M2, M3, M4, …)             | `compacth5p-macos-apple-silicon.tar.gz`     |
-| Mac with Intel chip                                  | `compacth5p-macos-intel.tar.gz`              |
-| Linux (most PCs)                                     | `compacth5p-linux-x64.tar.gz`                |
-| Linux on ARM (Raspberry Pi 4/5 with 64-bit system)   | `compacth5p-linux-arm64.tar.gz`               |
+| Your computer                                               | File to download                         |
+| ----------------------------------------------------------- | ---------------------------------------- |
+| Windows (most PCs)                                          | `compacth5p-windows-x64.zip`             |
+| Windows on ARM (Surface Pro X, Snapdragon PCs)              | `compacth5p-windows-arm64.zip`           |
+| Mac with Apple chip (M1, M2, M3, M4, …)                     | `compacth5p-macos-apple-silicon.tar.gz`  |
+| Mac with Intel chip                                         | `compacth5p-macos-intel.tar.gz`          |
+| Linux (most PCs)                                            | `compacth5p-linux-x64.tar.gz`            |
+| Linux on ARM (Raspberry Pi 4/5 with 64-bit system)          | `compacth5p-linux-arm64.tar.gz`          |
 | Linux server, no window (command line and web service only) | `compacth5p-linux-x64-cli-static.tar.gz` |
 
 **Which one do I have?**
@@ -98,14 +98,14 @@ The command line can be useful if you have many files or want to automate things
 
 **Examples.** Note that on Windows, you can leave out the `./` at the start.
 
-| What you want                          | Type this                                |
-|------------------------------------------|--------------------------------------------|
-| Remove duplicate files                    | `./compacth5p -c myfile.h5p`               |
-| Remove libraries                           | `./compacth5p -l myfile.h5p`               |
-| Both                                       | `./compacth5p -c -l myfile.h5p`            |
-| Choose the name of the new file             | `./compacth5p -c myfile.h5p smaller.h5p`  |
-| Overwrite an existing new file without asking | `./compacth5p -c -f myfile.h5p`         |
-| Show all options                             | `./compacth5p --help`                    |
+| What you want                                 | Type this                                |
+| --------------------------------------------- | ---------------------------------------- |
+| Remove duplicate files                        | `./compacth5p -c myfile.h5p`             |
+| Remove libraries                              | `./compacth5p -l myfile.h5p`             |
+| Both                                          | `./compacth5p -c -l myfile.h5p`          |
+| Choose the name of the new file               | `./compacth5p -c myfile.h5p smaller.h5p` |
+| Overwrite an existing new file without asking | `./compacth5p -c -f myfile.h5p`          |
+| Show all options                              | `./compacth5p --help`                    |
 
 The new file is saved next to the original as `myfile-compacted.h5p`, unless you give a name. If your file is in another folder, type the full path, or drag the file into the terminal window. Put paths with spaces in quotes: `./compacth5p -c "My Quiz.h5p"`.
 
@@ -167,11 +167,11 @@ compacth5p serve --bind 127.0.0.1:8080
 
 `POST /compact` with a multipart form:
 
-| Field       | Value                                                        |
-|-------------|--------------------------------------------------------------|
-| `file`      | the `.h5p` file                                              |
-| `content`   | `true`/`false` (also `1/0`, `yes/no`, `on/off`)               |
-| `libraries` | `true`/`false` (same values)                                   |
+| Field       | Value                                           |
+| ----------- | ----------------------------------------------- |
+| `file`      | the `.h5p` file                                 |
+| `content`   | `true`/`false` (also `1/0`, `yes/no`, `on/off`) |
+| `libraries` | `true`/`false` (same values)                    |
 
 ```bash
 curl -sS -D - -o out.h5p \
