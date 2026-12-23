@@ -52,8 +52,8 @@ pub fn run(initial_file: Option<PathBuf>) -> i32 {
         }
         Ok(Err(e)) => {
             let message = format!(
-                "Cannot open the window: {e}\n\nWithout a graphical desktop, use the command \
-                 line instead (compacth5p --help)."
+                "Cannot open the window: {e}\n\nYou can use the command line instead \
+                 (compacth5p --help)."
             );
             eprintln!("{message}");
             show_error(&message);

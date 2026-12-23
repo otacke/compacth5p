@@ -243,6 +243,17 @@ fn create_window(event_loop: &ActiveEventLoop, config: &WindowConfig) -> Result<
     // SAFETY: the context is current; function pointers are loaded from the same display.
     let glow_context =
         unsafe { glow::Context::from_loader_function_cstr(|name| display.get_proc_address(name)) };
+    // egui_glow panics without giving the reason if the version is too old. Typical on Windows
+    // without a graphics driver, where only Microsoft's OpenGL 1.1 is available.
+    let version = glow::HasContext::version(&glow_context);
+    if version.major < 2 {
+        return Err(format!(
+            "this computer only offers OpenGL {}.{}, but the window needs OpenGL 2.0 or newer. \
+             Installing the driver for your graphics card may help. In virtual machines and \
+             remote desktop sessions, OpenGL is often not available.",
+            version.major, version.minor
+        ));
+    }
     let egui_glow = egui_glow::EguiGlow::new(event_loop, Arc::new(glow_context), None, None, true);
 
     Ok(GlWindow {
