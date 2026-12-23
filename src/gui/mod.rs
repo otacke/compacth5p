@@ -7,8 +7,10 @@
 use crate::cli::derive_output_path;
 use crate::h5p::{self, Options};
 use crate::report::Report;
+use std::cell::RefCell;
 use std::fs::File;
 use std::io::{self, BufReader, BufWriter};
+use std::panic::AssertUnwindSafe;
 use std::path::{Path, PathBuf};
 use std::sync::mpsc::{self, Receiver, TryRecvError};
 use std::time::Duration;
@@ -39,24 +41,56 @@ pub fn run(initial_file: Option<PathBuf>) -> i32 {
         min_size: [440.0, 340.0],
     };
     let mut app = App::new(initial_file);
-    match window::run(config, move |ctx| app.update(ctx)) {
-        Ok(()) => 0,
-        Err(e) => {
+    match catch_crash(move || window::run(config, move |ctx| app.update(ctx))) {
+        Ok(Ok(())) => 0,
+        Err(details) => {
+            // The default panic hook has already printed the details to stderr.
+            show_error(&format!(
+                "compacth5p has crashed. Please report this message:\n\n{details}"
+            ));
+            101 // Rust's usual exit code after a panic.
+        }
+        Ok(Err(e)) => {
             let message = format!(
                 "Cannot open the window: {e}\n\nWithout a graphical desktop, use the command \
                  line instead (compacth5p --help)."
             );
             eprintln!("{message}");
-            // compacth5pw.exe has no console, so stderr is invisible there.
-            #[cfg(windows)]
-            rfd::MessageDialog::new()
-                .set_title("compacth5p")
-                .set_description(&message)
-                .set_level(rfd::MessageLevel::Error)
-                .show();
+            show_error(&message);
             1
         }
     }
+}
+
+/// compacth5pw.exe has no console, so stderr is invisible there: show a message box as well.
+#[cfg(windows)]
+fn show_error(message: &str) {
+    rfd::MessageDialog::new()
+        .set_title("compacth5p")
+        .set_description(message)
+        .set_level(rfd::MessageLevel::Error)
+        .show();
+}
+
+#[cfg(not(windows))]
+fn show_error(_message: &str) {}
+
+/// Run `f`; if it panics, return the panic's location and message.
+///
+/// The panic hook only records them. The message box must wait until the event loop is gone,
+/// because it would deliver window events to code that is in the middle of panicking.
+fn catch_crash<T>(f: impl FnOnce() -> T) -> Result<T, String> {
+    thread_local! {
+        // Per thread: a panic in the compaction thread is reported in the window instead.
+        static DETAILS: RefCell<String> = const { RefCell::new(String::new()) };
+    }
+    let default_hook = std::panic::take_hook();
+    std::panic::set_hook(Box::new(move |info| {
+        let _ = DETAILS.try_with(|details| details.replace(info.to_string()));
+        default_hook(info);
+    }));
+    // Nothing touched by `f` is used after a panic.
+    std::panic::catch_unwind(AssertUnwindSafe(f)).map_err(|_| DETAILS.take())
 }
 
 type JobResult = Result<(NamedTempFile, Report), String>;
@@ -336,6 +370,14 @@ mod tests {
             let mode = std::fs::metadata(&target).unwrap().permissions().mode();
             assert_eq!(mode & 0o777, 0o644);
         }
+    }
+
+    #[test]
+    fn crash_details_have_location_and_message() {
+        assert_eq!(catch_crash(|| 7), Ok(7));
+        let details = catch_crash(|| -> () { panic!("no OpenGL") }).unwrap_err();
+        assert!(details.contains("mod.rs"), "{details}");
+        assert!(details.contains("no OpenGL"), "{details}");
     }
 
     #[test]

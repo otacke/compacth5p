@@ -122,6 +122,11 @@ impl ApplicationHandler<RepaintRequest> for Shell {
                     });
                 gl.window.request_redraw();
                 self.gl = Some(gl);
+                // Windows sends no redraw events (WM_PAINT) to hidden windows, and the window
+                // is hidden until its first frame is painted. So paint that frame right away.
+                if cfg!(windows) {
+                    self.redraw(event_loop);
+                }
             }
             Err(e) => self.fail(event_loop, e),
         }
