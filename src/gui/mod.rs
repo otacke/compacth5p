@@ -375,7 +375,7 @@ mod tests {
     #[test]
     fn crash_details_have_location_and_message() {
         assert_eq!(catch_crash(|| 7), Ok(7));
-        let details = catch_crash(|| -> () { panic!("no OpenGL") }).unwrap_err();
+        let details = catch_crash::<()>(|| panic!("no OpenGL")).unwrap_err();
         assert!(details.contains("mod.rs"), "{details}");
         assert!(details.contains("no OpenGL"), "{details}");
     }
