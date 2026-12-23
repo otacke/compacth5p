@@ -144,6 +144,9 @@ Your system has no file chooser service. You can install `xdg-desktop-portal` (p
 **Linux: "Cannot open the window".**
 _compacth5p_ was started without a desktop (for example over SSH). Use the command line instead ([see details](#using-the-command-line)).
 
+**Windows: "Cannot open the window: this computer only offers OpenGL 1.1 …".**
+The window needs OpenGL 2.0 or newer, which usually comes with the driver for your graphics card. Install the driver from the manufacturer (for example Intel, AMD or NVIDIA) and try again. In virtual machines and remote desktop sessions, OpenGL is often not available. You can use the command line instead ([see details](#using-the-command-line)).
+
 **Windows: a black window appears and closes, or shows help text.**
 You started `compacth5p.exe`, the command line version. Double-click `compacth5pw.exe` instead.
 
